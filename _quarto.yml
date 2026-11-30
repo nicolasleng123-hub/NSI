@@ -16,6 +16,8 @@ website:
             href: SITE/Premiere/IHM/index.ipynb
           - text: "Intro python"
             href: SITE/Premiere/IntroPython/index.ipynb
+          - text: "Representation des données"
+            href: SITE/Premiere/RepDonnee/index.ipynb
   
   sidebar:
     - title: "IHM"
@@ -32,7 +34,11 @@ website:
         - SITE/Premiere/IntroPython/fiche.ipynb
         - SITE/Premiere/IntroPython/controleBlanc.ipynb
         - SITE/Premiere/IntroPython/exo.ipynb
-        
+    - title: "Representation des données"
+      contents:
+        - SITE/Premiere/RepDonnee/index.ipynb
+        - SITE/Premiere/RepDonnee/fiche.ipynb
+        - SITE/Premiere/RepDonnee/exo.ipynb
 
 format:
   html:
