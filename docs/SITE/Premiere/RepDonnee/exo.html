@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -45,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-5921ac89d1cc7af3eac26a5adc0b53fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-33e82daff0ee641cb2c3d07fb731d5f1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,6 +111,35 @@ ul.task-list li input[type="checkbox"] {
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js"></script>
 <script type="module" src="../../../scripts/pyodide_init.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -161,8 +225,34 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#listes" id="toc-listes" class="nav-link active" data-scroll-target="#listes">Listes</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-recherche" id="toc-exercice-1-recherche" class="nav-link" data-scroll-target="#exercice-1-recherche">Exercice 1 : Recherche</a></li>
+  <li><a href="#exercice-2-filtrer-les-nombres-pairs" id="toc-exercice-2-filtrer-les-nombres-pairs" class="nav-link" data-scroll-target="#exercice-2-filtrer-les-nombres-pairs">Exercice 2 : Filtrer les nombres pairs</a></li>
+  <li><a href="#exercice-3-minimum-et-maximum-sans-tri" id="toc-exercice-3-minimum-et-maximum-sans-tri" class="nav-link" data-scroll-target="#exercice-3-minimum-et-maximum-sans-tri">Exercice 3 : Minimum et maximum sans tri</a></li>
+  <li><a href="#exercice-4-tableau-à-deux-dimensions-matrice" id="toc-exercice-4-tableau-à-deux-dimensions-matrice" class="nav-link" data-scroll-target="#exercice-4-tableau-à-deux-dimensions-matrice">Exercice 4 : Tableau à deux dimensions (matrice)</a></li>
+  </ul></li>
+  <li><a href="#dictionnaires" id="toc-dictionnaires" class="nav-link" data-scroll-target="#dictionnaires">Dictionnaires</a>
+  <ul class="collapse">
+  <li><a href="#exercice-5-compter-les-occurrences" id="toc-exercice-5-compter-les-occurrences" class="nav-link" data-scroll-target="#exercice-5-compter-les-occurrences">Exercice 5 : Compter les occurrences</a></li>
+  <li><a href="#exercice-6-rechercher-une-clé" id="toc-exercice-6-rechercher-une-clé" class="nav-link" data-scroll-target="#exercice-6-rechercher-une-clé">Exercice 6 : Rechercher une clé</a></li>
+  <li><a href="#exercice-7-calculer-une-somme" id="toc-exercice-7-calculer-une-somme" class="nav-link" data-scroll-target="#exercice-7-calculer-une-somme">Exercice 7 : Calculer une somme</a></li>
+  <li><a href="#exercice-8-trouver-la-valeur-maximale" id="toc-exercice-8-trouver-la-valeur-maximale" class="nav-link" data-scroll-target="#exercice-8-trouver-la-valeur-maximale">Exercice 8 : Trouver la valeur maximale</a></li>
+  <li><a href="#exercice-9-inverser-un-dictionnaire" id="toc-exercice-9-inverser-un-dictionnaire" class="nav-link" data-scroll-target="#exercice-9-inverser-un-dictionnaire">Exercice 9 : Inverser un dictionnaire</a></li>
+  </ul></li>
+  <li><a href="#liste-en-compréantion" id="toc-liste-en-compréantion" class="nav-link" data-scroll-target="#liste-en-compréantion">Liste en compréantion</a>
+  <ul class="collapse">
+  <li><a href="#exercice-10-carrés-des-nombres" id="toc-exercice-10-carrés-des-nombres" class="nav-link" data-scroll-target="#exercice-10-carrés-des-nombres">Exercice 10 : Carrés des nombres</a></li>
+  <li><a href="#exercice-11-extraire-les-premières-lettres" id="toc-exercice-11-extraire-les-premières-lettres" class="nav-link" data-scroll-target="#exercice-11-extraire-les-premières-lettres">Exercice 11 : Extraire les premières lettres</a></li>
+  <li><a href="#exercice-15-filtrer-les-mots-longs" id="toc-exercice-15-filtrer-les-mots-longs" class="nav-link" data-scroll-target="#exercice-15-filtrer-les-mots-longs">Exercice 15 : Filtrer les mots longs</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -186,8 +276,451 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="listes" class="level2">
+<h2 class="anchored" data-anchor-id="listes">Listes</h2>
+<section id="exercice-1-recherche" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-1-recherche">Exercice 1 : Recherche</h3>
+<ul>
+<li>Dans une fonction nommée <code>find</code>, prenant en paramètres un nombre et un tableau, renvoyer <code>True</code> si le nombre est présent dans le tableau et <code>False</code> sinon.</li>
+<li>Créer une fonction <code>find2</code> qui renvoie l’indice de la première occurrence (l’emplacement de la première apparition du nombre) et <code>-1</code> si le nombre n’est pas présent.</li>
+</ul>
+<div id="editor">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find(n, t):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm <span class="kw">in</span> t:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm <span class="op">==</span> n:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find2(n, t):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(t)):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t[i] <span class="op">==</span> n:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> i</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-filtrer-les-nombres-pairs" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-2-filtrer-les-nombres-pairs">Exercice 2 : Filtrer les nombres pairs</h3>
+<p>Écris une fonction <code>nombres_pairs</code> qui prend une liste d’entiers et renvoie une nouvelle liste contenant uniquement les nombres pairs.</p>
+<ul>
+<li>Exemple : <code>[4, 7, 12, 3, 0, 9]</code> → <code>[4, 12, 0]</code></li>
+</ul>
+<div id="editor">
+<p>t = [4, 7, 12, 3, 0, 9]</p>
+<p>#code ici</p>
+<p>print(nombres_pairs(t))</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nombres_pairs(t):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    rep <span class="op">=</span> []</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm <span class="kw">in</span> t:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            rep.append(elm)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rep</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Avec une liste en compréhension</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nombres_pairs(t):</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [elm <span class="cf">for</span> elm <span class="kw">in</span> t <span class="cf">if</span> elm <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-minimum-et-maximum-sans-tri" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-3-minimum-et-maximum-sans-tri">Exercice 3 : Minimum et maximum sans tri</h3>
+<p>Écris une fonction <code>min_max</code> qui prend une liste d’entiers et renvoie un tuple <code>(minimum, maximum)</code>, sans utiliser <code>min()</code>, <code>max()</code> ni <code>sort()</code>.</p>
+<ul>
+<li>Exemple : <code>[11, 3, 7, 2, 15]</code> → <code>(2, 15)</code></li>
+</ul>
+<div id="editor">
+<p>t = [11, 3, 7, 2, 15]</p>
+<p>print(min_max(t))</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> min_max(t):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    minimum <span class="op">=</span> t[<span class="dv">0</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    maximum <span class="op">=</span> t[<span class="dv">0</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm <span class="kw">in</span> t:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm <span class="op">&gt;</span> maximum:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            maximum <span class="op">=</span> elm</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm <span class="op">&lt;</span> minimum:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            minimum <span class="op">=</span> elm</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (minimum, maximum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-tableau-à-deux-dimensions-matrice" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-4-tableau-à-deux-dimensions-matrice">Exercice 4 : Tableau à deux dimensions (matrice)</h3>
+<p>Écris une fonction <code>mat</code> qui, à partir de deux listes <code>a</code> et <code>b</code>, crée une liste à deux dimensions dans laquelle l’élément situé à la ligne <code>i</code> et à la colonne <code>j</code> vaut <code>a[i] * b[j]</code>.</p>
+<ul>
+<li>Exemple : <code>a = [2, 3]</code> et <code>b = [4, 5]</code> → <code>[[8, 10], [12, 15]]</code></li>
+</ul>
+<div id="editor">
+<p>a = [2, 3] b = [4, 5]</p>
+<p>print(mat(a,b))</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mat(a, b):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Création d'une matrice de zéros</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> []</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a)):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        m.append([<span class="dv">0</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(b))])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Remplissage de la matrice</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(a)):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(b)):</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            m[i][j] <span class="op">=</span> a[i] <span class="op">*</span> b[j]</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> m</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="dictionnaires" class="level2">
+<h2 class="anchored" data-anchor-id="dictionnaires">Dictionnaires</h2>
+<section id="exercice-5-compter-les-occurrences" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-5-compter-les-occurrences">Exercice 5 : Compter les occurrences</h3>
+<p>Écris une fonction <code>compter</code> qui prend une liste en paramètre et renvoie un dictionnaire contenant chaque élément de la liste associé à son nombre d’apparitions.</p>
+<ul>
+<li>Exemple : <code>[1, 2, 1, 3, 2, 1]</code> → <code>{1: 3, 2: 2, 3: 1}</code></li>
+</ul>
+<div id="editor">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compter(t):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> {}</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm <span class="kw">in</span> t:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm <span class="kw">in</span> d:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>            d[elm] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            d[elm] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-rechercher-une-clé" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-6-rechercher-une-clé">Exercice 6 : Rechercher une clé</h3>
+<p>Écris une fonction <code>recherche</code> qui prend un dictionnaire et une clé en paramètres.</p>
+<p>La fonction renvoie <code>True</code> si la clé est présente dans le dictionnaire et <code>False</code> sinon.</p>
+<ul>
+<li>Exemple : <code>d = {"chat": 3, "chien": 5}</code></li>
+<li><code>recherche(d, "chat")</code> → <code>True</code></li>
+<li><code>recherche(d, "lapin")</code> → <code>False</code></li>
+</ul>
+<div id="editor">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recherche(d, cle):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cle <span class="kw">in</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-7-calculer-une-somme" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-7-calculer-une-somme">Exercice 7 : Calculer une somme</h3>
+<p>Écris une fonction <code>somme</code> qui prend un dictionnaire contenant des nombres et renvoie la somme de toutes ses valeurs.</p>
+<ul>
+<li>Exemple : <code>{"pommes": 3, "poires": 5, "bananes": 2}</code> → <code>10</code></li>
+</ul>
+<div id="editor">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> somme(d):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cle <span class="kw">in</span> d:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> d[cle]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-8-trouver-la-valeur-maximale" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-8-trouver-la-valeur-maximale">Exercice 8 : Trouver la valeur maximale</h3>
+<p>Écris une fonction <code>maximum</code> qui prend un dictionnaire en paramètre et renvoie la clé associée à la plus grande valeur.</p>
+<p>On supposera que le dictionnaire n’est pas vide et que ses valeurs sont numériques.</p>
+<ul>
+<li>Exemple : <code>{"Alice": 12, "Bob": 18, "Charlie": 15}</code> → <code>"Bob"</code></li>
+</ul>
+<div id="editor">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> maximum(d):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    meilleure_cle <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    meilleure_valeur <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cle <span class="kw">in</span> d:</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> meilleure_valeur <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> d[cle] <span class="op">&gt;</span> meilleure_valeur:</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            meilleure_valeur <span class="op">=</span> d[cle]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>            meilleure_cle <span class="op">=</span> cle</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> meilleure_cle</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-9-inverser-un-dictionnaire" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-9-inverser-un-dictionnaire">Exercice 9 : Inverser un dictionnaire</h3>
+<p>Écris une fonction <code>inverser</code> qui prend un dictionnaire en paramètre et renvoie un nouveau dictionnaire dans lequel les clés et les valeurs sont inversées.</p>
+<p>On supposera que toutes les valeurs sont différentes.</p>
+<ul>
+<li>Exemple : <code>{"a": 1, "b": 2, "c": 3}</code> → <code>{1: "a", 2: "b", 3: "c"}</code>
+<div id="editor">
+
+</div></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> inverser(d):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    rep <span class="op">=</span> {}</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cle <span class="kw">in</span> d:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        rep[d[cle]] <span class="op">=</span> cle</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="liste-en-compréantion" class="level2">
+<h2 class="anchored" data-anchor-id="liste-en-compréantion">Liste en compréantion</h2>
+<section id="exercice-10-carrés-des-nombres" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-10-carrés-des-nombres">Exercice 10 : Carrés des nombres</h3>
+<p>Écris une fonction <code>carres</code> qui prend une liste d’entiers et renvoie une nouvelle liste contenant le carré de chaque nombre.</p>
+<ul>
+<li>Exemple : <code>[2, 3, 4, 5]</code> → <code>[4, 9, 16, 25]</code>
+<div id="editor">
+
+</div></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> carres(t):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [n<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> n <span class="kw">in</span> t]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-11-extraire-les-premières-lettres" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-11-extraire-les-premières-lettres">Exercice 11 : Extraire les premières lettres</h3>
+<p>Écris une fonction <code>premieres_lettres</code> qui prend une liste de mots et renvoie une liste contenant la première lettre de chaque mot.</p>
+<ul>
+<li>Exemple : <code>["bonjour", "chat", "python", "ordinateur"]</code> → <code>["b", "c", "p", "o"]</code>
+<div id="editor">
+
+</div></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> premieres_lettres(t):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [mot[<span class="dv">0</span>] <span class="cf">for</span> mot <span class="kw">in</span> t]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-15-filtrer-les-mots-longs" class="level3">
+<h3 class="anchored" data-anchor-id="exercice-15-filtrer-les-mots-longs">Exercice 15 : Filtrer les mots longs</h3>
+<p>Écris une fonction <code>mots_longs</code> qui prend une liste de mots et renvoie uniquement les mots contenant au moins 5 caractères.</p>
+<ul>
+<li>Exemple : <code>["chat", "ordinateur", "chien", "rat", "python"]</code> → <code>["ordinateur", "chien", "python"]</code>
+<div id="editor">
+
+</div></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mots_longs(t):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [mot <span class="cf">for</span> mot <span class="kw">in</span> t <span class="cf">if</span> <span class="bu">len</span>(mot) <span class="op">&gt;=</span> <span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Donner:</p>
+<ul>
+<li>La valeur décimale du nombre binaire 100101_2.</li>
+<li>La représentation binaire du nombre décimal 150.</li>
+<li>La valeur décimale du nombre hexadécimal B4_16.</li>
+<li>La représentation hexadécimale du nombre décimal 168.</li>
+</ul>
+<p>Poser les opérations suivantes en binaire (sans les convertir en décimal) et les résoudre en montrant les détails du calcul (comme les éventuelles retenues).</p>
+<p>111011_2 + 1001_2.</p>
+<p>111101_2 − 1011_2</p>
+<p>A l’aide de la méthode du complément à 2 (entier negatif) sur 8 bits :</p>
+<ul>
+<li>La représentation en code binaire du nombre décimal −85.</li>
+<li>La représentation en code binaire du nombre décimal −129.</li>
+<li>La valeur décimale du nombre représenté en code binaire par 111001012</li>
+</ul>
+<p>Convertir 5,375 en notation binaire grace à la norme IEEE754.</p>
+<p>Déterminer la valeur décimale du nombre flottant binaire suivant, décrit sur 32 bits:</p>
+<p>1 10000011 01110010000000000000000</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(100101_2 = 37_{10}\)</span></p>
+<p><span class="math inline">\(150_{10} = 10010110_2\)</span></p>
+<p><span class="math inline">\(B4_{16} = 180_{10}\)</span></p>
+<p><span class="math inline">\(168_{10} = A8_{16}\)</span></p>
+<p>111011 + 1001 ———- 1000100</p>
+<p>111101 - 1011 ———- 110010</p>
+<p><span class="math inline">\(-85 = 10101011_{2}\)</span></p>
+<p>-129 impossible sur 8 bits, car l’intervalle représentable est de −128 à 127</p>
+<p><span class="math inline">\(11100101 = −27\)</span></p>
+<p><span class="math inline">\(5,375 =  0 10000001 01011000000000000000000\)</span></p>
+<p><span class="math inline">\(1 10000011 01110010000000000000000 = -23,125_{10}\)</span></p>
+</div>
+</div>
+</div>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
